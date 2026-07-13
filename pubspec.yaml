@@ -1,0 +1,52 @@
+name: privado_id_wallet_app
+description: "Mobile Identity Wallet powered by PrivadoID (PolygonID) Flutter SDK"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # PrivadoID / PolygonID SDK
+  # NOTE: This package is NOT published on pub.dev.
+  # It must be referenced directly from GitHub.
+  polygonid_flutter_sdk:
+    path: D:/flutter-sdk-local/polygonid-flutter-sdk
+
+  # State Management
+  provider: ^6.1.2
+
+  # Navigation
+  go_router: ^14.2.7
+
+  # QR Code Scanner
+  mobile_scanner: ^5.2.3
+
+  # QR Code Generator
+  qr_flutter: ^4.1.0
+
+  # Secure local storage
+  flutter_secure_storage: ^9.2.2
+
+  # Clipboard
+  clipboard: ^0.1.3
+
+  # Utilities
+  uuid: ^3.0.7
+  intl: ^0.19.0
+  logger: ^2.4.0
+  http: ^1.2.2
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
