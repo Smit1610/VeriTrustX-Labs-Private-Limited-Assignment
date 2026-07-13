@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:privado_id_wallet_app/app/theme.dart';
 import 'package:privado_id_wallet_app/shared/widgets/section_header.dart';
+import 'package:privado_id_wallet_app/core/constants/app_strings.dart';
 
 /// Displays the result of a ZK proof generation.
 class ProofResultScreen extends StatelessWidget {
@@ -27,7 +28,7 @@ class ProofResultScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Proof Result'),
+        title: const Text(AppStrings.proofResultTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.copy),
@@ -35,7 +36,7 @@ class ProofResultScreen extends StatelessWidget {
             onPressed: () {
               Clipboard.setData(ClipboardData(text: proofJson));
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Proof copied to clipboard')),
+                const SnackBar(content: Text(AppStrings.proofCopied)),
               );
             },
           ),
@@ -46,10 +47,10 @@ class ProofResultScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Success hero
+
             _ProofSuccessBanner(proofCount: count),
             const SizedBox(height: 28),
-            // What is a ZK proof info card
+
             _ZkInfoCard(),
             const SizedBox(height: 24),
             SectionHeader(
@@ -57,7 +58,7 @@ class ProofResultScreen extends StatelessWidget {
               subtitle: '$count proof(s) generated',
             ),
             const SizedBox(height: 12),
-            // Proof JSON
+
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),
@@ -92,7 +93,7 @@ class ProofResultScreen extends StatelessWidget {
                         onTap: () {
                           Clipboard.setData(ClipboardData(text: proofJson));
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Copied')),
+                            const SnackBar(content: Text(AppStrings.copied)),
                           );
                         },
                         child: const Icon(
@@ -117,7 +118,7 @@ class ProofResultScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-            // Share button
+
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
@@ -125,12 +126,12 @@ class ProofResultScreen extends StatelessWidget {
                   Clipboard.setData(ClipboardData(text: proofJson));
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('Proof copied – share with verifier'),
+                      content: Text(AppStrings.proofCopiedShare),
                     ),
                   );
                 },
                 icon: const Icon(Icons.send_rounded),
-                label: const Text('Share Proof with Verifier'),
+                label: const Text(AppStrings.shareProofVerifier),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: const Color(0xFF4ECDC4),
                   side: const BorderSide(color: Color(0xFF4ECDC4)),
@@ -175,7 +176,7 @@ class _ProofSuccessBanner extends StatelessWidget {
       ),
       child: Column(
         children: [
-          // Animated success icon
+
           Container(
             width: 72,
             height: 72,

@@ -5,6 +5,7 @@ import 'package:privado_id_wallet_app/app/theme.dart';
 import 'package:privado_id_wallet_app/core/providers/wallet_provider.dart';
 import 'package:privado_id_wallet_app/shared/widgets/credential_card.dart';
 import 'package:privado_id_wallet_app/shared/widgets/section_header.dart';
+import 'package:privado_id_wallet_app/core/constants/app_strings.dart';
 
 /// Displays all stored credentials/claims for the active identity.
 class CredentialsScreen extends StatefulWidget {
@@ -34,7 +35,7 @@ class _CredentialsScreenState extends State<CredentialsScreen> {
               floating: true,
               backgroundColor: AppTheme.background,
               surfaceTintColor: Colors.transparent,
-              title: const Text('Credentials'),
+              title: const Text(AppStrings.credentialsTitle),
               actions: [
                 IconButton(
                   icon: const Icon(Icons.add_circle_outline),
@@ -59,7 +60,7 @@ class _CredentialsScreenState extends State<CredentialsScreen> {
           ? FloatingActionButton.extended(
               onPressed: () => context.push('/credentials/import'),
               icon: const Icon(Icons.qr_code_scanner),
-              label: const Text('Import'),
+              label: const Text(AppStrings.import),
               backgroundColor: AppTheme.primary,
             )
           : null,
@@ -116,19 +117,19 @@ class _CredentialsScreenState extends State<CredentialsScreen> {
                 context: context,
                 builder: (ctx) => AlertDialog(
                   backgroundColor: AppTheme.surface,
-                  title: const Text('Delete Credential'),
-                  content: const Text('Remove this credential from your wallet?'),
+                  title: const Text(AppStrings.deleteCredentialTitle),
+                  content: const Text(AppStrings.deleteCredentialContent),
                   actions: [
                     TextButton(
                       onPressed: () => ctx.pop(false),
-                      child: const Text('Cancel'),
+                      child: const Text(AppStrings.cancel),
                     ),
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.error,
                       ),
                       onPressed: () => ctx.pop(true),
-                      child: const Text('Delete'),
+                      child: const Text(AppStrings.delete),
                     ),
                   ],
                 ),
@@ -155,7 +156,7 @@ class _NoWalletPlaceholder extends StatelessWidget {
           const Icon(Icons.account_balance_wallet_outlined,
               size: 56, color: AppTheme.textSecondary),
           const SizedBox(height: 16),
-          Text('No wallet found',
+          Text(AppStrings.noWalletFound,
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           const Text(
@@ -190,7 +191,7 @@ class _EmptyCredentials extends StatelessWidget {
                 size: 40, color: AppTheme.primary),
           ),
           const SizedBox(height: 20),
-          Text('No credentials yet',
+          Text(AppStrings.noCredentialsYet,
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           const Text(
@@ -202,7 +203,7 @@ class _EmptyCredentials extends StatelessWidget {
           ElevatedButton.icon(
             onPressed: onImport,
             icon: const Icon(Icons.qr_code_scanner),
-            label: const Text('Import Credential'),
+            label: const Text(AppStrings.importCredentialTitle),
           ),
         ],
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:privado_id_wallet_app/app/theme.dart';
+import 'package:privado_id_wallet_app/core/constants/app_strings.dart';
 
 /// Displays a DID string in a styled, copyable card with gradient header.
 class DidCard extends StatelessWidget {
@@ -91,7 +92,7 @@ class DidCard extends StatelessWidget {
                     Clipboard.setData(ClipboardData(text: did));
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('DID copied to clipboard'),
+                        content: const Text(AppStrings.didCopied),
                         duration: Duration(seconds: 2),
                       ),
                     );
@@ -104,7 +105,7 @@ class DidCard extends StatelessWidget {
                   onTap: () {
                     Clipboard.setData(ClipboardData(text: did));
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('DID copied – use any share app')),
+                      const SnackBar(content: Text(AppStrings.didCopiedShare)),
                     );
                   },
                 ),

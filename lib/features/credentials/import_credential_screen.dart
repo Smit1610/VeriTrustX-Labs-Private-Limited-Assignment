@@ -7,6 +7,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
 import 'package:privado_id_wallet_app/app/theme.dart';
 import 'package:privado_id_wallet_app/core/providers/wallet_provider.dart';
+import 'package:privado_id_wallet_app/core/constants/app_strings.dart';
 
 /// Import credential via QR scan or manual paste.
 class ImportCredentialScreen extends StatefulWidget {
@@ -24,7 +25,7 @@ class _ImportCredentialScreenState extends State<ImportCredentialScreen>
   bool _isImporting = false;
   MobileScannerController? _scannerController;
 
-  // Sample demo credential offer (iden3comm format from Privado ID test issuer)
+
   static const _sampleOffer = '''
 {
   "id": "f8aee09f-6ccc-4d4c-9e2c-4f7a9e5b3c11",
@@ -74,7 +75,7 @@ class _ImportCredentialScreenState extends State<ImportCredentialScreen>
     if (success) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('✅ Credential imported successfully!'),
+          content: Text(AppStrings.credentialImportSuccess),
           backgroundColor: AppTheme.success,
         ),
       );
@@ -97,7 +98,7 @@ class _ImportCredentialScreenState extends State<ImportCredentialScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Import Credential'),
+        title: const Text(AppStrings.importCredentialTitle),
         bottom: TabBar(
           controller: _tabController,
           tabs: [
@@ -130,7 +131,7 @@ class _ImportCredentialScreenState extends State<ImportCredentialScreen>
   }
 }
 
-// ── QR Scan Tab ───────────────────────────────────────────────────────
+
 
 class _QrScanTab extends StatelessWidget {
   final MobileScannerController scannerController;
@@ -156,7 +157,7 @@ class _QrScanTab extends StatelessWidget {
             }
           },
         ),
-        // Overlay
+
         Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -171,7 +172,7 @@ class _QrScanTab extends StatelessWidget {
             ),
           ),
         ),
-        // Scan frame
+
         Center(
           child: Container(
             width: 250,
@@ -273,7 +274,7 @@ class _Corner extends StatelessWidget {
   }
 }
 
-// ── Manual Input Tab ─────────────────────────────────────────────────
+
 
 class _ManualInputTab extends StatelessWidget {
   final TextEditingController controller;
@@ -301,11 +302,11 @@ class _ManualInputTab extends StatelessWidget {
             style: TextStyle(color: AppTheme.textSecondary),
           ),
           const SizedBox(height: 16),
-          // Sample button
+
           OutlinedButton.icon(
             onPressed: onPasteSample,
             icon: const Icon(Icons.science_outlined, size: 16),
-            label: const Text('Use Demo Offer'),
+            label: const Text(AppStrings.useDemoOffer),
           ),
           const SizedBox(height: 16),
           TextField(
@@ -341,7 +342,7 @@ class _ManualInputTab extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          // Info box
+
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(

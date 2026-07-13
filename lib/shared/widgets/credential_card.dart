@@ -66,7 +66,7 @@ class CredentialCard extends StatelessWidget {
   }
 
   Color get _accentColor {
-    // Deterministic color from type hash
+
     final hash = _type.codeUnits.fold(0, (a, b) => a + b);
     final colors = [
       const Color(0xFF6C63FF),
@@ -94,7 +94,7 @@ class CredentialCard extends StatelessWidget {
         ),
         child: Column(
           children: [
-            // Colored header strip
+
             Container(
               height: 4,
               decoration: BoxDecoration(
@@ -110,7 +110,7 @@ class CredentialCard extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
-                  // Icon
+
                   Container(
                     width: 44,
                     height: 44,
@@ -125,7 +125,7 @@ class CredentialCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 14),
-                  // Info
+
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,7 +190,7 @@ class CredentialCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  // Actions
+
                   Column(
                     children: [
                       Icon(

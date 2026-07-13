@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:privado_id_wallet_app/app/theme.dart';
 import 'package:privado_id_wallet_app/shared/widgets/section_header.dart';
+import 'package:privado_id_wallet_app/core/constants/app_strings.dart';
 
 /// Detailed view of a single credential.
 class CredentialDetailScreen extends StatelessWidget {
@@ -30,7 +31,7 @@ class CredentialDetailScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Credential Detail'),
+        title: const Text(AppStrings.credentialDetailTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.copy),
@@ -38,7 +39,7 @@ class CredentialDetailScreen extends StatelessWidget {
             onPressed: () {
               Clipboard.setData(ClipboardData(text: infoRaw));
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Credential data copied')),
+                const SnackBar(content: Text(AppStrings.credentialDataCopied)),
               );
             },
           ),
@@ -49,7 +50,7 @@ class CredentialDetailScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header card
+
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),
@@ -136,7 +137,7 @@ class CredentialDetailScreen extends StatelessWidget {
 
   String _extractTypeName(String raw) {
     try {
-      // Try to parse list like [VerifiableCredential, KYCAgeCredential]
+      // Parse the JSON array string to extract the specific credential type
       final clean = raw.replaceAll('[', '').replaceAll(']', '');
       final parts = clean.split(',').map((e) => e.trim()).toList();
       final filtered = parts.where((p) => p != 'VerifiableCredential').toList();

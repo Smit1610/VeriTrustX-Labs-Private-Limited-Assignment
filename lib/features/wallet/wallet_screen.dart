@@ -5,6 +5,7 @@ import 'package:privado_id_wallet_app/app/theme.dart';
 import 'package:privado_id_wallet_app/core/providers/wallet_provider.dart';
 import 'package:privado_id_wallet_app/shared/widgets/did_card.dart';
 import 'package:privado_id_wallet_app/shared/widgets/section_header.dart';
+import 'package:privado_id_wallet_app/core/constants/app_strings.dart';
 
 /// Main wallet screen – shows DID info, stats, and quick actions.
 /// Triggers identity creation on first run.
@@ -43,7 +44,7 @@ class _WalletScreenState extends State<WalletScreen> {
           children: [
             CircularProgressIndicator(),
             SizedBox(height: 16),
-            Text('Initializing SDK...', style: TextStyle(color: AppTheme.textSecondary)),
+            Text(AppStrings.initializingSdk, style: TextStyle(color: AppTheme.textSecondary)),
           ],
         ),
       );
@@ -66,7 +67,7 @@ class _WalletScreenState extends State<WalletScreen> {
   }
 }
 
-// ── Create Wallet (first run) ──────────────────────────────────────────
+
 
 class _CreateWalletView extends StatefulWidget {
   final WalletProvider provider;
@@ -92,7 +93,7 @@ class _CreateWalletViewState extends State<_CreateWalletView> {
     await widget.provider.createIdentity(secret: secret);
     if (widget.provider.hasWallet && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('✅ Identity created successfully!')),
+        const SnackBar(content: Text(AppStrings.identityCreatedSuccess)),
       );
     }
   }
@@ -104,7 +105,7 @@ class _CreateWalletViewState extends State<_CreateWalletView> {
       child: Column(
         children: [
           const SizedBox(height: 40),
-          // Hero icon
+
           Container(
             width: 100,
             height: 100,
@@ -144,7 +145,7 @@ class _CreateWalletViewState extends State<_CreateWalletView> {
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 40),
-          // Features list
+
           _FeatureRow(
             icon: Icons.lock_outline,
             title: 'Zero-Knowledge Identity',
@@ -163,7 +164,7 @@ class _CreateWalletViewState extends State<_CreateWalletView> {
             subtitle: 'Prove claims without revealing data',
           ),
           const SizedBox(height: 36),
-          // Advanced seed option
+
           GestureDetector(
             onTap: () => setState(() => _showAdvanced = !_showAdvanced),
             child: Row(
@@ -277,7 +278,7 @@ class _FeatureRow extends StatelessWidget {
   }
 }
 
-// ── Wallet Dashboard ───────────────────────────────────────────────────
+
 
 class _WalletDashboard extends StatelessWidget {
   final WalletProvider provider;
@@ -317,7 +318,7 @@ class _WalletDashboard extends StatelessWidget {
                           context: context,
                           builder: (ctx) => AlertDialog(
                             backgroundColor: AppTheme.surface,
-                            title: const Text('Remove Wallet'),
+                            title: const Text(AppStrings.removeWalletTitle),
                             content: const Text(
                               'This will permanently delete your identity and all credentials. '
                               'This action cannot be undone.',
@@ -325,14 +326,14 @@ class _WalletDashboard extends StatelessWidget {
                             actions: [
                               TextButton(
                                 onPressed: () => ctx.pop(false),
-                                child: const Text('Cancel'),
+                                child: const Text(AppStrings.cancel),
                               ),
                               ElevatedButton(
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppTheme.error,
                                 ),
                                 onPressed: () => ctx.pop(true),
-                                child: const Text('Remove'),
+                                child: const Text(AppStrings.remove),
                               ),
                             ],
                           ),
@@ -349,7 +350,7 @@ class _WalletDashboard extends StatelessWidget {
                           children: [
                             Icon(Icons.delete_outline, color: AppTheme.error, size: 18),
                             SizedBox(width: 8),
-                            Text('Remove Wallet', style: TextStyle(color: AppTheme.error)),
+                            Text(AppStrings.removeWalletTitle, style: TextStyle(color: AppTheme.error)),
                           ],
                         ),
                       ),
@@ -363,10 +364,10 @@ class _WalletDashboard extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
-                // DID Card
+
                 DidCard(did: provider.did ?? ''),
                 const SizedBox(height: 24),
-                // Stats row
+
                 Row(
                   children: [
                     Expanded(
@@ -398,7 +399,7 @@ class _WalletDashboard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 24),
-                // Network info
+
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
@@ -427,7 +428,7 @@ class _WalletDashboard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                // Quick actions
+
                 SectionHeader(title: 'Quick Actions'),
                 const SizedBox(height: 12),
                 Row(
@@ -572,7 +573,7 @@ class _ErrorState extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Retry'),
+              label: const Text(AppStrings.retry),
             ),
           ],
         ),

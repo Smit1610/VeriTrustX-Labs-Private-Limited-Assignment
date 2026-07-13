@@ -5,6 +5,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
 import 'package:privado_id_wallet_app/app/theme.dart';
 import 'package:privado_id_wallet_app/core/providers/wallet_provider.dart';
+import 'package:privado_id_wallet_app/core/constants/app_strings.dart';
 
 /// Proof generation screen – accepts proof request via QR or JSON paste.
 class ProofScreen extends StatefulWidget {
@@ -21,7 +22,7 @@ class _ProofScreenState extends State<ProofScreen>
   bool _isGenerating = false;
   MobileScannerController? _scannerController;
 
-  // Sample demo proof request (iden3comm ZK proof request)
+
   static const _sampleRequest = '''
 {
   "id": "7f38a193-0918-4a48-9fac-36adfdb8b542",
@@ -107,7 +108,7 @@ class _ProofScreenState extends State<ProofScreen>
       body: SafeArea(
         child: Column(
           children: [
-            // Custom app bar
+
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
               child: Row(
@@ -140,7 +141,7 @@ class _ProofScreenState extends State<ProofScreen>
               ),
             ),
             const SizedBox(height: 12),
-            // How it works
+
             if (!provider.hasWallet)
               Expanded(child: _NoWalletState())
             else ...[
@@ -256,7 +257,7 @@ class _ProofQrTab extends StatelessWidget {
                     children: [
                       CircularProgressIndicator(color: Color(0xFF4ECDC4)),
                       SizedBox(height: 12),
-                      Text('Generating ZK proof...',
+                      Text(AppStrings.generatingZkProof,
                           style: TextStyle(color: Colors.white)),
                     ],
                   )
@@ -299,7 +300,7 @@ class _ProofManualTab extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: onPasteSample,
             icon: const Icon(Icons.science_outlined, size: 16),
-            label: const Text('Use Demo Request'),
+            label: const Text(AppStrings.useDemoRequest),
           ),
           const SizedBox(height: 14),
           TextField(
@@ -352,7 +353,7 @@ class _NoWalletState extends StatelessWidget {
         children: [
           const Icon(Icons.lock_outline, color: AppTheme.textSecondary, size: 56),
           const SizedBox(height: 16),
-          Text('No wallet found', style: Theme.of(context).textTheme.titleLarge),
+          Text(AppStrings.noWalletFound, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           const Text(
             'Create a wallet first from the Wallet tab.',
